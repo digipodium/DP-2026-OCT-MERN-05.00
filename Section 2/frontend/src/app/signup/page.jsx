@@ -30,10 +30,16 @@ const Signup = () => {
       password: '',
       confirmPassword: ''
     },
-    onSubmit: (values) => {
-      console.log(values);
+    onSubmit: (values, { resetForm, setSubmitting }) => {
 
       // send values to backend
+
+      setTimeout(() => {
+        console.log(values);
+        // resetForm();
+        setSubmitting(false);
+      }, 3000);
+
 
     },
     validationSchema: SignupSchema
@@ -187,7 +193,7 @@ const Signup = () => {
               </div>
               {/* End Checkbox */}
 
-              <button type="submit" className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-600 border border-transparent text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">Sign up</button>
+              <button disabled={signupForm.isSubmitting} type="submit" className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-600 border border-transparent text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">Sign up</button>
             </div>
           </form>
           {/* End Form */}
