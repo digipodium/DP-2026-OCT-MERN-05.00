@@ -2,9 +2,12 @@ const express = require('express');
 const app = express();
 
 const UserRouter = require('./routers/userRouter');
+const connectDB = require('./connection');
+connectDB();
 
 const port = 5000;
 
+// middleware
 app.use('/user', UserRouter);
 
 // endpoint or route

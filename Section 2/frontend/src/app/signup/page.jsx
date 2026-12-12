@@ -33,13 +33,11 @@ const Signup = () => {
     onSubmit: (values, { resetForm, setSubmitting }) => {
 
       // send values to backend
-
       setTimeout(() => {
         console.log(values);
         // resetForm();
         setSubmitting(false);
       }, 3000);
-
 
     },
     validationSchema: SignupSchema
