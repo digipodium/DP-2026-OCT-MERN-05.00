@@ -1,4 +1,5 @@
 'use client';
+import axios from 'axios';
 import { useFormik } from 'formik';
 import React from 'react';
 
@@ -30,14 +31,12 @@ const Signup = () => {
       password: '',
       confirmPassword: ''
     },
-    onSubmit: (values, { resetForm, setSubmitting }) => {
+    onSubmit: async (values, { resetForm, setSubmitting }) => {
 
       // send values to backend
-      setTimeout(() => {
-        console.log(values);
-        // resetForm();
-        setSubmitting(false);
-      }, 3000);
+      const res = await axios.post('http://localhost:5000/user/add', values)
+
+      console.log(res.status);
 
     },
     validationSchema: SignupSchema

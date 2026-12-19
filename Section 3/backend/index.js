@@ -4,10 +4,15 @@ const app = express();
 const UserRouter = require('./routers/userRouter');
 const connectDB = require('./connection');
 connectDB();
+const cors = require('cors');
 
 const port = 5000;
 
 // middleware
+app.use(cors({
+    origin: 'http://localhost:3000'
+}))
+app.use(express.json());
 app.use('/user', UserRouter);
 
 // endpoint or route
